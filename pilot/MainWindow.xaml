@@ -4,73 +4,212 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:pilot.ViewModel"
-        xmlns:local="clr-namespace:pilot"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="ProjectPilot"
+        Height="720"
+        Width="1300"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F7FC">
+
     <Window.DataContext>
         <vm:MainViewModel/>
     </Window.DataContext>
 
-    <Grid Margin="10">
+    <Grid>
+
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="1.1*"/>
-            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- ЛЕВАЯ ЧАСТЬ: ПРОЕКТЫ -->
-        <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Padding="10" Margin="0,0,10,0">
-            <DockPanel>
-                <TextBlock Text="Проекты" FontSize="16" FontWeight="Bold" DockPanel.Dock="Top" Margin="0,0,0,10"/>
+        <!-- ЛЕВОЕ МЕНЮ -->
 
-                <StackPanel DockPanel.Dock="Bottom">
-                    <TextBox Text="{Binding NewProjectName, UpdateSourceTrigger=PropertyChanged}"
-                             Height="28" Margin="0,0,0,8" />
-                    <StackPanel Orientation="Horizontal">
-                        <Button Content="Добавить" Width="90" Margin="0,0,8,0"
-                                Command="{Binding AddProjectCommand}"/>
-                        <Button Content="Удалить" Width="90"
-                                Command="{Binding DeleteProjectCommand}"/>
-                    </StackPanel>
-                </StackPanel>
+        <Border Background="#1E293B">
+            <StackPanel Margin="20">
+
+                <TextBlock Text="PROJECT PILOT"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           Margin="0 0 0 30"/>
+
+                <TextBlock Text="Проекты"
+                           Foreground="#CBD5E1"
+                           FontSize="18"
+                           Margin="0 0 0 10"/>
+
+                <TextBox Height="35"
+                         Margin="0 0 0 10"
+                         Text="{Binding NewProjectName, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <Button Content="Добавить проект"
+                        Height="40"
+                        Command="{Binding AddProjectCommand}"/>
+
+                <Button Content="Удалить проект"
+                        Height="40"
+                        Margin="0 10 0 20"
+                        Command="{Binding DeleteProjectCommand}"/>
 
                 <ListBox ItemsSource="{Binding Projects}"
                          SelectedItem="{Binding SelectedProject}"
-                         DisplayMemberPath="Name"/>
-            </DockPanel>
+                         DisplayMemberPath="Name"
+                         Height="450"/>
+
+            </StackPanel>
         </Border>
 
-        <!-- ПРАВАЯ ЧАСТЬ: ЗАДАЧИ -->
-        <Border Grid.Column="1" BorderBrush="Gray" BorderThickness="1" Padding="10">
-            <DockPanel>
-                <TextBlock Text="Задачи" FontSize="16" FontWeight="Bold" DockPanel.Dock="Top" Margin="0,0,0,10"/>
+        <!-- ПРАВАЯ ЧАСТЬ -->
 
-                <StackPanel DockPanel.Dock="Bottom">
-                    <TextBox Text="{Binding NewTaskTitle, UpdateSourceTrigger=PropertyChanged}"
-                             Height="28" Margin="0,0,0,8" />
-                    <StackPanel Orientation="Horizontal">
-                        <Button Content="Добавить" Width="90" Margin="0,0,8,0"
-                                Command="{Binding AddTaskCommand}"/>
-                        <Button Content="Удалить" Width="90" Margin="0,0,8,0"
-                                Command="{Binding DeleteTaskCommand}"/>
-                        <Button Content="След. статус" Width="110"
-                                Command="{Binding NextStatusCommand}"/>
+        <Grid Grid.Column="1" Margin="20">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="120"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- СТАТИСТИКА -->
+
+            <UniformGrid Columns="4">
+
+                <Border Background="White" CornerRadius="12" Margin="10">
+                    <StackPanel Margin="20">
+                        <TextBlock Text="Проекты" FontSize="18"/>
+                        <TextBlock Text="{Binding TotalProjects}"
+                                   FontSize="36"
+                                   FontWeight="Bold"/>
                     </StackPanel>
-                </StackPanel>
+                </Border>
 
-                <ListBox ItemsSource="{Binding Tasks}"
-                         SelectedItem="{Binding SelectedTask}">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <StackPanel Orientation="Horizontal" Margin="0,2">
-                                <TextBlock Text="{Binding Title}" Width="300"/>
-                                <TextBlock Text="  "/>
-                                <TextBlock Text="{Binding Status}" FontWeight="Bold"/>
-                            </StackPanel>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
-            </DockPanel>
-        </Border>
+                <Border Background="White" CornerRadius="12" Margin="10">
+                    <StackPanel Margin="20">
+                        <TextBlock Text="Задачи" FontSize="18"/>
+                        <TextBlock Text="{Binding TotalTasks}"
+                                   FontSize="36"
+                                   FontWeight="Bold"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="White" CornerRadius="12" Margin="10">
+                    <StackPanel Margin="20">
+                        <TextBlock Text="Выполнено" FontSize="18"/>
+                        <TextBlock Text="{Binding DoneTasks}"
+                                   FontSize="36"
+                                   FontWeight="Bold"/>
+                    </StackPanel>
+                </Border>
 
+                <Border Background="White" CornerRadius="12" Margin="10">
+                    <StackPanel Margin="20">
+                        <TextBlock Text="Просрочено" FontSize="18"/>
+                        <TextBlock Text="{Binding OverdueTasks}"
+                                   FontSize="36"
+                                   FontWeight="Bold"
+                                   Foreground="Red"/>
+                    </StackPanel>
+                </Border>
+
+            </UniformGrid>
+
+            <!-- СОЗДАНИЕ ЗАДАЧ -->
+            <Border Grid.Row="1"
+                    Background="White"
+                    CornerRadius="12"
+                    Padding="20"
+                    Margin="10">
+
+                <WrapPanel>
+
+                    <TextBox Width="220"
+                             Height="35"
+                             Margin="5"
+                             Text="{Binding NewTaskTitle}"/>
+
+                    <TextBox Width="180"
+                             Height="35"
+                             Margin="5"
+                             Text="{Binding Employee}"/>
+
+                    <ComboBox Width="140"
+                              Height="35"
+                              Margin="5"
+                              SelectedValue="{Binding Priority}">
+                        <ComboBoxItem Content="Низкий"/>
+                        <ComboBoxItem Content="Средний"/>
+                        <ComboBoxItem Content="Высокий"/>
+                    </ComboBox>
+                    <DatePicker Width="180"
+                                Height="35"
+                                Margin="5"
+                                SelectedDate="{Binding Deadline}"/>
+
+                    <Button Content="Добавить задачу"
+                            Width="180"
+                            Height="35"
+                            Margin="5"
+                            Command="{Binding AddTaskCommand}"/>
+
+                </WrapPanel>
+            </Border>
+
+            <!-- СПИСОК ЗАДАЧ -->
+
+            <Border Grid.Row="2"
+                    Background="White"
+                    CornerRadius="12"
+                    Padding="20"
+                    Margin="10">
+
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top"
+                                Orientation="Horizontal"
+                                Margin="0 0 0 15">
+
+                        <Button Content="Удалить"
+                                Width="120"
+                                Height="35"
+                                Margin="0 0 10 0"
+                                Command="{Binding DeleteTaskCommand}"/>
+
+                        <Button Content="Следующий статус"
+                                Width="170"
+                                Height="35"
+                                Command="{Binding NextStatusCommand}"/>
+
+                    </StackPanel>
+
+                    <ListView ItemsSource="{Binding Tasks}"
+                              SelectedItem="{Binding SelectedTask}">
+
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="Задача"
+                                                Width="250"
+                                                DisplayMemberBinding="{Binding Title}"/>
+
+                                <GridViewColumn Header="Исполнитель"
+                                                Width="180"
+                                                DisplayMemberBinding="{Binding Employee}"/>
+
+                                <GridViewColumn Header="Приоритет"
+                                                Width="120"
+                                                DisplayMemberBinding="{Binding Priority}"/>
+
+                                <GridViewColumn Header="Статус"
+                                                Width="140"
+                                                DisplayMemberBinding="{Binding Status}"/>
+
+                                <GridViewColumn Header="Дедлайн"
+                                                Width="180"
+                                                DisplayMemberBinding="{Binding Deadline}"/>
+
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+
+                </DockPanel>
+            </Border>
+
+        </Grid>
     </Grid>
 </Window>

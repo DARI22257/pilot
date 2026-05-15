@@ -11,42 +11,33 @@ namespace pilot
 {
     public class StorageServices
     {
-        private readonly string _filePath;
+        private readonly string _path;
 
-        public StorageServices(string filePath)
+        public StorageServices(string path)
         {
-            _filePath = filePath;
+            _path = path;
         }
 
         public List<Project> Load()
         {
-            try
-            {
-                if (!File.Exists(_filePath))
-                    return new List<Project>();
-
-                var json = File.ReadAllText(_filePath);
-
-                if (string.IsNullOrWhiteSpace(json))
-                    return new List<Project>();
-
-                return JsonSerializer.Deserialize<List<Project>>(json) ?? new List<Project>();
-            }
-            catch
-            {
+            if (!File.Exists(_path))
                 return new List<Project>();
-            }
+
+            var json = File.ReadAllText(_path);
+
+            return JsonSerializer.Deserialize<List<Project>>(json)
+                   ?? new List<Project>();
         }
 
         public void Save(List<Project> projects)
         {
-            var json = JsonSerializer.Serialize(projects, new JsonSerializerOptions
-            {
-                WriteIndented = true
-            });
+            var json = JsonSerializer.Serialize(projects,
+                new JsonSerializerOptions
+                {
+                    WriteIndented = true
+                });
 
-            File.WriteAllText(_filePath, json);
+            File.WriteAllText(_path, json);
         }
-    
-}
+    }
 }
